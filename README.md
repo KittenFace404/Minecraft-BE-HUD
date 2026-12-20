@@ -23,13 +23,6 @@
 - @minecraft/server 2.12.0
 - @minecraft/server-ui 2.0.0
 
-## 安装
-
-1. 下载本仓库
-2. 将 `behavior_pack` 文件夹打包为 `.mcpack`，或直接放入 `development_behavior_packs`
-3. 在创建世界时启用行为包
-4. 进入游戏后靠近目标方块即可看到 3D 状态文字
-
 ## 可自定义配置
 
 在 `scripts/main.js` 顶部修改：
