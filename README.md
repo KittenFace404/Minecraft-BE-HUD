@@ -6,8 +6,6 @@
 <img width="2480" height="1116" alt="1001177071" src="https://github.com/user-attachments/assets/39bc7a80-7076-45b0-9f26-811793b55aa4" />
 <img width="2480" height="1116" alt="1001177070" src="https://github.com/user-attachments/assets/9ccd7710-0062-47be-9115-0907b27ed59f" />
 <img width="2480" height="1116" alt="1001177010" src="https://github.com/user-attachments/assets/edb33910-1dc0-4aa1-b2e3-ff720fc11761" />
-# Minecraft-BE-HUD
-基岩版 3D 方块状态显示：红石线、中继器、比较器、漏斗、拉杆、箱子、潜影盒、熔炉、蜂箱、堆肥桶、重生锚、炼药锅、船、矿车等。
 
 ## 功能
 
