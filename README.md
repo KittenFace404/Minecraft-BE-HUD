@@ -9,17 +9,17 @@
 
 ## 功能
 
-- 红石线能量显示
-- 中继器档位与能量
-- 比较器模式（比较/减法）与能量
-- 漏斗锁定/未锁定
-- 拉杆开/关
+- 红石线-能量显示
+- 中继器-档位与输出能量
+- 比较器-模式与输出能量
+- 漏斗-的容量与锁定或未锁定状态
+- 拉杆-添加开或关文字显示
 - 箱子、陷阱箱、木桶、潜影盒、铜箱容量
 - 熔炉、高炉、烟熏炉容量
-- 发射器、投掷器、漏斗容量
-- 蜂巢/蜂箱储蜜量
+- 发射器、投掷器容量
+- 蜂巢、蜂箱储蜜量
 - 堆肥桶进度
-- 重生锚充能
+- 重生锚充能次数
 - 炼药锅液体类型与层数
 - 运输船、运输矿车、漏斗矿车容量
 
@@ -31,11 +31,64 @@
 
 ## 可自定义配置
 
-在 `scripts/main.js` 顶部修改：
+所有主要配置都在 `scripts/main.js` 顶部：
 
 ```js
-const RED_SEARCH_RADIUS = 8;       // 红石扫描半径
-const CONTAINER_SEARCH_RADIUS = 10; // 容器扫描半径
-const RED_LABEL_SCALE = 0.45;      // 红石文字大小
-const CONTAINER_LABEL_SCALE = 0.45; // 容器文字大小
-const CONTAINER_LABEL_Y_OFFSET = 1.2; // 容器文字高度
+// 菜单触发物品与名字
+const MENU_ITEM = "minecraft:paper";
+const MENU_NAMES = ["HUD设置", "HUD設置", "HUDMenu"];
+
+// 扫描半径
+const RED_SEARCH_RADIUS = 8;
+const CONTAINER_SEARCH_RADIUS = 10;
+
+// 红石文字样式
+const RED_LABEL_OFFSET = { x: 0.5, y: 0.5, z: 0.5 };
+const RED_LABEL_SCALE = 0.45;
+const RED_LABEL_BACKGROUND = { red: 0, green: 0, blue: 0, alpha: 0.5 };
+const RED_LABEL_ROTATION = { x: 90, y: 0, z: 0 };
+
+// 容器文字样式
+const CONTAINER_LABEL_Y_OFFSET = 1.2;
+const CONTAINER_LABEL_SCALE = 0.45;
+
+// 动态属性前缀
+const PREFIX = "hud_enable_";
+
+// 开关列表（可改显示名、增删开关）
+const TOGGLES = [
+    { key: "redstone_wire", label: "红石线" },
+    { key: "repeater", label: "中继器" },
+    { key: "comparator", label: "比较器" },
+    { key: "hopper_lock", label: "漏斗锁定状态" },
+    { key: "lever", label: "拉杆" },
+
+    { key: "chest", label: "普通箱子" },
+    { key: "trapped_chest", label: "陷阱箱" },
+    { key: "barrel", label: "木桶" },
+    { key: "shulker_box", label: "潜影盒（全部颜色）" },
+    { key: "copper_chest", label: "铜箱（全部氧化 / 涂蜡变种）" },
+    { key: "furnace", label: "熔炉" },
+    { key: "blast_furnace", label: "高炉" },
+    { key: "smoker", label: "烟熏炉" },
+    { key: "dispenser", label: "发射器" },
+    { key: "dropper", label: "投掷器" },
+    { key: "hopper_container", label: "漏斗容量" },
+    { key: "composter", label: "堆肥桶" },
+    { key: "respawn_anchor", label: "重生锚" },
+    { key: "cauldron", label: "炼药锅" },
+    { key: "bee_nest", label: "蜂巢" },
+    { key: "beehive", label: "蜂箱" },
+
+    { key: "chest_boat", label: "运输船（全部木种）" },
+    { key: "chest_minecart", label: "运输矿车" },
+    { key: "hopper_minecart", label: "漏斗矿车" }
+];
+
+  可调项说明：
+
+· MENU_ITEM / MENU_NAMES：菜单触发物品与名称
+· *_SEARCH_RADIUS：扫描半径，越大范围越广但更吃性能
+· *_LABEL_*：文字偏移、大小、背景、旋转
+· PREFIX：动态属性前缀，避免与其他脚本冲突
+· TOGGLES：显示名称、开关条目增删
